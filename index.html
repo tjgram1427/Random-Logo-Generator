@@ -17,7 +17,10 @@ body {
     padding: 40px 20px;
 }
 
-.container { max-width: 1000px; margin: auto; }
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
 
 h1 {
     text-align: center;
@@ -31,7 +34,10 @@ h1 {
     margin-bottom: 40px;
 }
 
-.controls { text-align: center; margin-bottom: 40px; }
+.controls {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
 button {
     background: #3b82f6;
@@ -41,11 +47,16 @@ button {
     border-radius: 12px;
     font-size: 1.1rem;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
     background: #2563eb;
     transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.98);
 }
 
 .grid {
@@ -60,6 +71,7 @@ button:hover {
     border-radius: 16px;
     padding: 20px;
     border: 1px solid rgba(255,255,255,.15);
+    min-height: 120px;
 }
 
 .card h3 {
@@ -67,23 +79,26 @@ button:hover {
     color: #60a5fa;
     font-size: 0.85rem;
     text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .result {
     font-size: 1.2rem;
     font-weight: bold;
-}
-
-/* Brand name highlight */
-.brand {
-    font-size: 1.5rem;
-    color: #fbbf24;
+    line-height: 1.4;
+    transition: opacity .2s ease;
 }
 
 footer {
     text-align: center;
     margin-top: 50px;
     color: #94a3b8;
+}
+
+@media(max-width:600px){
+    h1 {
+        font-size: 2.2rem;
+    }
 }
 </style>
 </head>
@@ -132,7 +147,7 @@ footer {
     </div>
 
     <div class="card">
-        <h3>Demographic</h3>
+        <h3>Target Demographic</h3>
         <div class="result" id="demographic"></div>
     </div>
 
@@ -169,23 +184,30 @@ footer {
 
 <script>
 
-/* ========= UTIL ========= */
+/* Utility */
 function r(arr){
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
-/* ========= BUSINESS SYSTEM ========= */
+/* Business Scale */
 const scale = [
-"Solo Founder","Startup","Small Business","Mid-Size Company",
-"Large Corporation","Global Enterprise","Government Agency",
-"Local Municipality","Nonprofit Organization"
+"Solo Founder",
+"Startup",
+"Small Business",
+"Mid-Size Company",
+"Large Corporation",
+"Global Enterprise",
+"Government Agency",
+"Local Municipality",
+"Nonprofit Organization"
 ];
 
+/* Business Kind */
 const kind = [
 "Restaurant","Cafe","Bakery","Food Truck","Brewery","Retail Store",
 "Salon","Gym","Yoga Studio","Dance Studio","Tattoo Studio",
 "Design Agency","Marketing Agency","Software Company","Tech Startup",
-"University","College","School","Tutoring Center",
+"University","College","Private School","Tutoring Center",
 "Law Firm","Accounting Firm","Real Estate Agency",
 "Hospital","Clinic","Dental Office","Veterinary Clinic",
 "Construction Company","Plumbing Service","Electrician","HVAC Company",
@@ -195,56 +217,123 @@ const kind = [
 "Hotel","Travel Agency","Media Company","Sports Team"
 ];
 
+/* Offering Type */
 const offering = [
-"Digital Product","Physical Product","Mobile App","Software Platform",
-"Subscription Service","Consulting Service","Public Service",
-"E-commerce Marketplace","Educational Program","Emergency Service",
-"Healthcare Service","Creative Service","Information Platform"
+"Digital Product",
+"Physical Product",
+"Mobile App",
+"Software Platform",
+"Subscription Service",
+"Consulting Service",
+"Public Service",
+"E-Commerce Marketplace",
+"Educational Program",
+"Emergency Service",
+"Healthcare Service",
+"Creative Service",
+"Information Platform"
 ];
 
-/* ========= DESIGN SYSTEM ========= */
-const logoFormats = ["Wordmark","Icon","Combination Mark","Mascot","Emblem","Badge","Seal","Shield"];
-const styles = ["Minimalist","Modern","Brutalist","Cyberpunk","Art Nouveau","Vintage","Luxury","Hand-Drawn"];
-const contentTypes = ["Nature","Technology","Animal","Architecture","Mythology","Abstract Geometry","Religious Symbolism"];
-const demographics = ["Teens","Young Adults","Professionals","Families","Entrepreneurs","First Responders"];
-const missionKeywords = ["Trust","Innovation","Community","Strength","Hope","Integrity","Progress","Service"];
-const adjectives = ["Bold","Elegant","Clean","Organic","Modern","Dynamic","Luxury","Playful"];
-const palette = ["Monochrome","Earth Tones","Neon","Black & Gold","Pastels","Ocean Blues","Forest Greens"];
-const shapes = ["Circles","Squares","Triangles","Organic Forms","Sharp Angles","Symmetry","Asymmetry"];
-const emotions = ["Trustworthy","Exciting","Peaceful","Powerful","Inspiring","Luxurious","Innovative"];
+/* Design System */
+const logoFormats = [
+"Wordmark","Lettermark","Monogram","Icon",
+"Combination Mark","Emblem","Badge",
+"Mascot","Seal","Shield"
+];
 
-/* ========= GENERATORS ========= */
-function generateName(){
-    return r(nameRoots) + r(nameSuffix);
-}
+const styles = [
+"Minimalist","Modern","Brutalist","Cyberpunk",
+"Art Nouveau","Vintage","Luxury","Hand-Drawn",
+"Flat Design","3D","Retro","Futuristic"
+];
 
-function generateTagline(){
-    return r(taglines);
-}
+const contentTypes = [
+"Nature","Technology","Animal",
+"Architecture","Mythology",
+"Abstract Geometry","Religious Symbolism"
+];
 
+const demographics = [
+"Children","Teens","Young Adults",
+"Professionals","Families",
+"Entrepreneurs","First Responders"
+];
+
+const missionKeywords = [
+"Trust","Innovation","Community",
+"Strength","Hope","Integrity",
+"Progress","Service"
+];
+
+const adjectives = [
+"Bold","Elegant","Clean",
+"Organic","Modern","Dynamic",
+"Luxury","Playful"
+];
+
+const colorPalettes = [
+"Monochrome",
+"Earth Tones",
+"Neon",
+"Black & Gold",
+"Pastels",
+"Ocean Blues",
+"Forest Greens"
+];
+
+const shapes = [
+"Circles",
+"Squares",
+"Triangles",
+"Organic Forms",
+"Sharp Angles",
+"Symmetry",
+"Asymmetry"
+];
+
+const emotions = [
+"Trustworthy",
+"Exciting",
+"Peaceful",
+"Powerful",
+"Inspiring",
+"Luxurious",
+"Innovative"
+];
+
+/* Generator */
 function generateAll(){
 
-    document.getElementById("brandName").textContent = generateName();
-    document.getElementById("tagline").textContent = generateTagline();
+    document.querySelectorAll(".result").forEach(el => {
+        el.style.opacity = 0.2;
+    });
 
-    document.getElementById("scale").textContent = r(scale);
-    document.getElementById("kind").textContent = r(kind);
-    document.getElementById("offering").textContent = r(offering);
+    setTimeout(() => {
 
-    document.getElementById("format").textContent = r(logoFormats);
-    document.getElementById("style").textContent = r(styles);
-    document.getElementById("content").textContent = r(contentTypes);
+        document.getElementById("scale").textContent = r(scale);
+        document.getElementById("kind").textContent = r(kind);
+        document.getElementById("offering").textContent = r(offering);
 
-    document.getElementById("demographic").textContent = r(demographics);
-    document.getElementById("mission").textContent = r(missionKeywords);
-    document.getElementById("adjective").textContent = r(adjectives);
+        document.getElementById("format").textContent = r(logoFormats);
+        document.getElementById("style").textContent = r(styles);
+        document.getElementById("content").textContent = r(contentTypes);
 
-    document.getElementById("palette").textContent = r(palette);
-    document.getElementById("shape").textContent = r(shapes);
-    document.getElementById("emotion").textContent = r(emotions);
+        document.getElementById("demographic").textContent = r(demographics);
+        document.getElementById("mission").textContent = r(missionKeywords);
+        document.getElementById("adjective").textContent = r(adjectives);
+
+        document.getElementById("palette").textContent = r(colorPalettes);
+        document.getElementById("shape").textContent = r(shapes);
+        document.getElementById("emotion").textContent = r(emotions);
+
+        document.querySelectorAll(".result").forEach(el => {
+            el.style.opacity = 1;
+        });
+
+    }, 100);
 }
 
-/* INIT */
+/* Run on page load */
 generateAll();
 
 </script>
