@@ -6,100 +6,95 @@
 <title>Brand Concept Generator</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-    }
+* { box-sizing: border-box; }
 
-    body {
-        margin: 0;
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: linear-gradient(135deg, #0f172a, #1e293b);
-        color: white;
-        min-height: 100vh;
-        padding: 40px 20px;
-    }
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
 
-    .container {
-        max-width: 1000px;
-        margin: auto;
-    }
+.container { max-width: 1000px; margin: auto; }
 
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.controls { 
+    text-align: center; 
+    margin-bottom: 40px; 
+}
+
+button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.15);
+    min-height: 120px;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #60a5fa;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.result {
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+@media(max-width:600px){
     h1 {
-        text-align: center;
-        font-size: 3rem;
-        margin-bottom: 10px;
+        font-size: 2.2rem;
     }
-
-    .subtitle {
-        text-align: center;
-        color: #cbd5e1;
-        margin-bottom: 40px;
-        font-size: 1.1rem;
-    }
-
-    .controls {
-        text-align: center;
-        margin-bottom: 40px;
-    }
-
-    button {
-        background: #3b82f6;
-        color: white;
-        border: none;
-        padding: 16px 32px;
-        border-radius: 12px;
-        font-size: 1.1rem;
-        cursor: pointer;
-        transition: .2s;
-        margin: 5px;
-    }
-
-    button:hover {
-        transform: translateY(-2px);
-        background: #2563eb;
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
-    }
-
-    .card {
-        background: rgba(255,255,255,.08);
-        backdrop-filter: blur(10px);
-        border-radius: 16px;
-        padding: 20px;
-        border: 1px solid rgba(255,255,255,.15);
-        min-height: 120px;
-    }
-
-    .card h3 {
-        margin-top: 0;
-        color: #60a5fa;
-        font-size: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .result {
-        font-size: 1.3rem;
-        font-weight: bold;
-        line-height: 1.4;
-    }
-
-    footer {
-        text-align: center;
-        margin-top: 50px;
-        color: #94a3b8;
-        font-size: .9rem;
-    }
-
-    @media(max-width:600px){
-        h1{
-            font-size:2.2rem;
-        }
-    }
+}
 </style>
 </head>
 
@@ -107,294 +102,126 @@
 
 <div class="container">
 
-    <h1>🎨 Brand Concept Generator</h1>
-    <p class="subtitle">
-        Generate random logo concepts and creative direction for branding projects.
-    </p>
+<h1>🎨 Brand Concept Generator</h1>
+<p class="subtitle">Randomized branding ideas for creative exploration</p>
 
-    <div class="controls">
-        <button onclick="generateAll()">Generate Full Concept</button>
-    </div>
+<div class="controls">
+    <button onclick="generateAll()">Generate Concept</button>
+</div>
 
-    <div class="grid">
+<div class="grid">
 
-        <div class="card">
-            <h3>Business Type</h3>
-            <div class="result" id="business"></div>
-        </div>
+    <div class="card"><h3>Business Scale</h3><div class="result" id="scale"></div></div>
+    <div class="card"><h3>Business Kind</h3><div class="result" id="kind"></div></div>
+    <div class="card"><h3>Offering Type</h3><div class="result" id="offering"></div></div>
 
-        <div class="card">
-            <h3>Logo Format</h3>
-            <div class="result" id="format"></div>
-        </div>
+    <div class="card"><h3>Logo Format</h3><div class="result" id="format"></div></div>
+    <div class="card"><h3>Style</h3><div class="result" id="style"></div></div>
+    <div class="card"><h3>Subject Matter</h3><div class="result" id="content"></div></div>
 
-        <div class="card">
-            <h3>Style</h3>
-            <div class="result" id="style"></div>
-        </div>
+    <div class="card"><h3>Demographic</h3><div class="result" id="demographic"></div></div>
+    <div class="card"><h3>Mission Keyword</h3><div class="result" id="mission"></div></div>
+    <div class="card"><h3>Visual Adjective</h3><div class="result" id="adjective"></div></div>
 
-        <div class="card">
-            <h3>Subject Matter</h3>
-            <div class="result" id="content"></div>
-        </div>
-
-        <div class="card">
-            <h3>Target Demographic</h3>
-            <div class="result" id="demographic"></div>
-        </div>
-
-        <div class="card">
-            <h3>Mission Keyword</h3>
-            <div class="result" id="mission"></div>
-        </div>
-
-        <div class="card">
-            <h3>Visual Adjective</h3>
-            <div class="result" id="adjective"></div>
-        </div>
-
-        <div class="card">
-            <h3>Color Palette</h3>
-            <div class="result" id="palette"></div>
-        </div>
-
-        <div class="card">
-            <h3>Shape Language</h3>
-            <div class="result" id="shape"></div>
-        </div>
-
-        <div class="card">
-            <h3>Emotional Tone</h3>
-            <div class="result" id="emotion"></div>
-        </div>
-
-    </div>
+    <div class="card"><h3>Color Palette</h3><div class="result" id="palette"></div></div>
+    <div class="card"><h3>Shape Language</h3><div class="result" id="shape"></div></div>
+    <div class="card"><h3>Emotional Tone</h3><div class="result" id="emotion"></div></div>
 
 </div>
 
-<footer>
-    Brand Concept Generator | Built for creative exploration
-</footer>
+</div>
+
+<footer>Brand Concept Generator</footer>
 
 <script>
 
-const businessTypes = [
-"Startup","Small Business","Large Corporation",
-"Nonprofit Organization","Charity",
-"Religious Organization","Educational Institution",
-"Government Agency","Municipality",
-"Political Campaign","Healthcare Organization",
-"Hospital","First Responder Agency",
-"Police Department","Fire Department",
-"EMS Service","Military Organization",
-"Law Firm","Consulting Firm",
-"Financial Institution","Credit Union",
-"Technology Company","Retail Business",
-"E-commerce Brand","Luxury Brand",
-"Manufacturing Company","Construction Company",
-"Restaurant","Cafe","Entertainment Company",
-"Sports Organization","Museum","Art Organization",
-"Environmental Organization","Community Initiative",
-"Trade Association","Tourism Organization",
-"Transportation Company","Agricultural Business",
-"Real Estate Company"
+/* =======================
+   BUSINESS SCALE
+======================= */
+const scale = [
+"Solo Founder","Startup","Small Business","Mid-Size Company",
+"Large Corporation","Global Enterprise","Government Agency",
+"Local Municipality","Nonprofit Organization"
 ];
 
-const logoFormats = [
-"Wordmark","Lettermark","Monogram","Icon",
-"Combination Mark","Emblem","Badge",
-"Mascot","Seal","Crest","Shield",
-"Pictorial Mark","Abstract Mark",
-"Character Illustration",
-"Negative Space Logo",
-"Dynamic Logo","Responsive Logo System",
-"Pattern-Based Logo","Typographic Lockup"
+/* =======================
+   BUSINESS KIND (100+)
+======================= */
+const kind = [
+"Restaurant","Cafe","Bakery","Food Truck","Fine Dining Restaurant","Fast Food Chain","Bar","Brewery","Wine Bar","Catering Company",
+"Grocery Store","Convenience Store","Bookstore","Retail Shop","Luxury Boutique","Thrift Store","Electronics Store",
+"Hair Salon","Barbershop","Nail Salon","Spa","Tattoo Studio","Gym","Yoga Studio","Dance Studio","Martial Arts Dojo",
+"Photography Studio","Film Studio","Music Studio","Design Agency","Marketing Agency","Web Design Studio","Branding Studio",
+"Software Company","Tech Startup","AI Company","Cybersecurity Firm","App Developer",
+"University","College","Trade School","Private School","Tutoring Center","Daycare Center",
+"Law Firm","Accounting Firm","Real Estate Agency","Insurance Agency","Financial Advisor",
+"Hospital","Clinic","Dental Office","Veterinary Clinic","Therapy Center",
+"Construction Company","Electrician","Plumber","HVAC Company","Roofing Company","Cleaning Service",
+"Moving Company","Trash Removal Service","Landscaping Company","Auto Repair Shop","Car Dealership","Towing Company",
+"Logistics Company","Delivery Service","Courier Service","Shipping Company",
+"Church","Religious Organization","Nonprofit","Charity Foundation","Community Center",
+"Fire Department","Police Department","EMS Service","Government Office",
+"Event Planning Company","Wedding Planner","Entertainment Company","Theater Company","Sports Team",
+"Hotel","Resort","Travel Agency","Airline",
+"Publishing Company","News Organization","Blog Media Company",
+"Green Energy Company","Solar Company","Environmental Organization",
+"Pet Store","Dog Grooming","Pet Training",
+"Industrial Manufacturer","Engineering Firm","Agriculture Farm","Fishing Company"
 ];
 
-const styles = [
-"Modern","Minimalist","Flat Design","3D",
-"Liquid Glass","Art Nouveau","Art Deco",
-"Bauhaus","Swiss International",
-"Mid-Century Modern","Brutalist",
-"Neo-Brutalist","Grunge","Psychedelic",
-"Retro","Vintage","Victorian",
-"Edwardian","Etching","Woodcut",
-"Linocut","Letterpress","Stencil",
-"Cyberpunk","Steampunk","Futuristic",
-"Sci-Fi","Space Age","Y2K",
-"Memphis Design","Organic Modern",
-"Biomorphic","Geometric",
-"Constructivist","Deconstructivist",
-"Hand-Drawn","Sketch","Watercolor",
-"Ink Illustration","Low Poly",
-"Pixel Art","Isometric","Claymorphism",
-"Glassmorphism","Skeuomorphic",
-"Monoline","Line Art",
-"Bold Typography","Elegant","Luxury",
-"Corporate","Playful","Whimsical",
-"Rustic","Folk Art","Cottagecore",
-"Dark Academia","Fantasy","Mythic",
-"Gothic","Industrial","Street Art",
-"Graffiti","Abstract Expressionist",
-"Pop Art","Japanese Ukiyo-e",
-"Nordic","Scandinavian","Tropical",
-"Maximalist"
+/* =======================
+   OFFERING TYPE
+======================= */
+const offering = [
+"Digital Product","Physical Product","Mobile App","Software Platform",
+"Subscription Service","Consulting Service","Public Service",
+"E-commerce Marketplace","Educational Program","Emergency Service",
+"Healthcare Service","Creative Service","Information Platform"
 ];
 
-const contentTypes = [
-"Abstract Geometry",
-"Abstract Organic Forms",
-"Nature","Landscape","Mountain",
-"Ocean","Forest","Sky","Sun","Moon",
-"Stars","Floral","Plant","Tree","Leaf",
-"Fruit","Mammal","Bird","Fish",
-"Reptile","Amphibian","Insect",
-"Mythological Creature","Dragon",
-"Phoenix","Religious Symbolism",
-"Heraldry","Portrait","Human Figure",
-"Architecture","Bridge","Castle",
-"Cityscape","Food","Beverage",
-"Tools","Technology","Robotics",
-"Machinery","Vehicle","Fire",
-"Water","Earth","Air",
-"Cryptography","Celestial",
-"Gemstone","Compass","Shield",
-"Book","Musical Instrument",
-"Hands","Animal Hybrid",
-"Monogram Letters","Sacred Geometry"
-];
+/* =======================
+   DESIGN SYSTEM
+======================= */
+const logoFormats = ["Wordmark","Icon","Combination Mark","Mascot","Emblem","Badge","Seal","Shield"];
+const styles = ["Minimalist","Modern","Brutalist","Cyberpunk","Art Nouveau","Vintage","Luxury","Hand-Drawn","Futuristic"];
+const contentTypes = ["Nature","Technology","Animal","Architecture","Mythology","Abstract Geometry","Religious Symbolism"];
+const demographics = ["Teens","Young Adults","Professionals","Families","Luxury Consumers","Entrepreneurs","First Responders"];
+const missionKeywords = ["Trust","Innovation","Community","Strength","Hope","Integrity","Progress","Service"];
+const adjectives = ["Bold","Elegant","Clean","Organic","Modern","Dynamic","Luxury","Playful"];
+const palette = ["Monochrome","Earth Tones","Neon","Black & Gold","Pastels","Ocean Blues","Forest Greens"];
+const shapes = ["Circles","Squares","Triangles","Organic Forms","Sharp Angles","Symmetry","Asymmetry"];
+const emotions = ["Trustworthy","Exciting","Peaceful","Powerful","Inspiring","Luxurious","Innovative"];
 
-const demographics = [
-"Children","Teens","College Students",
-"Young Adults","Professionals",
-"Parents","Families","Retirees",
-"Luxury Consumers","Budget-Conscious Consumers",
-"Outdoor Enthusiasts","Fitness Enthusiasts",
-"Artists & Creatives","Entrepreneurs",
-"Corporate Executives","Faith Communities",
-"Gamers","Pet Owners","Homeowners",
-"Small Business Owners","Rural Communities",
-"Urban Professionals","Suburban Families",
-"Eco-Conscious Consumers",
-"High-Net-Worth Individuals",
-"Travelers","Educators",
-"Healthcare Workers",
-"First Responders",
-"Nonprofit Supporters"
-];
-
-const missionKeywords = [
-"Innovation","Trust","Growth",
-"Community","Service","Stewardship",
-"Faith","Compassion","Strength",
-"Hope","Security","Protection",
-"Adventure","Transformation",
-"Sustainability","Education",
-"Creativity","Excellence",
-"Heritage","Legacy","Accessibility",
-"Justice","Unity","Connection",
-"Healing","Empowerment",
-"Discovery","Exploration",
-"Leadership","Wisdom",
-"Integrity","Reliability",
-"Courage","Freedom","Resilience",
-"Progress","Inspiration",
-"Joy","Hospitality",
-"Craftsmanship"
-];
-
-const adjectives = [
-"Bold","Elegant","Sophisticated",
-"Premium","Luxurious","Minimal",
-"Clean","Organic","Friendly",
-"Warm","Inviting","Dynamic",
-"Powerful","Confident","Professional",
-"Playful","Energetic","Refined",
-"Historic","Timeless","Modern",
-"Progressive","Innovative","Calm",
-"Peaceful","Dramatic","Mysterious",
-"Trustworthy","Authentic",
-"Approachable","Artistic",
-"Technical","Heroic","Rugged",
-"Rustic","Whimsical","Sacred",
-"Prestigious","Vibrant","Visionary"
-];
-
-const colorPalettes = [
-"Monochromatic",
-"Complementary",
-"Analogous",
-"Warm Earth Tones",
-"Jewel Tones",
-"Pastels",
-"Muted Neutrals",
-"Bold Primary Colors",
-"Luxury Black & Gold",
-"Forest Greens",
-"Ocean Blues",
-"Sunset Colors",
-"Neon",
-"Corporate Blue",
-"Natural Greens",
-"High Contrast Black & White"
-];
-
-const shapes = [
-"Circles","Squares","Triangles",
-"Hexagons","Organic Shapes",
-"Sharp Angles","Rounded Forms",
-"Radial Symmetry",
-"Asymmetrical Composition",
-"Spirals","Sacred Geometry",
-"Interlocking Forms"
-];
-
-const emotions = [
-"Inspiring","Trustworthy",
-"Exciting","Peaceful",
-"Authoritative","Joyful",
-"Adventurous","Nostalgic",
-"Protective","Visionary",
-"Luxurious","Innovative"
-];
-
-function randomItem(array){
-    return array[Math.floor(Math.random() * array.length)];
+/* =======================
+   RANDOM FUNCTION
+======================= */
+function r(arr){
+    return arr[Math.floor(Math.random() * arr.length)];
 }
 
+/* =======================
+   GENERATOR
+======================= */
 function generateAll(){
 
-    document.getElementById("business").textContent =
-        randomItem(businessTypes);
+    document.getElementById("scale").textContent = r(scale);
+    document.getElementById("kind").textContent = r(kind);
+    document.getElementById("offering").textContent = r(offering);
 
-    document.getElementById("format").textContent =
-        randomItem(logoFormats);
+    document.getElementById("format").textContent = r(logoFormats);
+    document.getElementById("style").textContent = r(styles);
+    document.getElementById("content").textContent = r(contentTypes);
 
-    document.getElementById("style").textContent =
-        randomItem(styles);
+    document.getElementById("demographic").textContent = r(demographics);
+    document.getElementById("mission").textContent = r(missionKeywords);
+    document.getElementById("adjective").textContent = r(adjectives);
 
-    document.getElementById("content").textContent =
-        randomItem(contentTypes);
-
-    document.getElementById("demographic").textContent =
-        randomItem(demographics);
-
-    document.getElementById("mission").textContent =
-        randomItem(missionKeywords);
-
-    document.getElementById("adjective").textContent =
-        randomItem(adjectives);
-
-    document.getElementById("palette").textContent =
-        randomItem(colorPalettes);
-
-    document.getElementById("shape").textContent =
-        randomItem(shapes);
-
-    document.getElementById("emotion").textContent =
-        randomItem(emotions);
+    document.getElementById("palette").textContent = r(palette);
+    document.getElementById("shape").textContent = r(shapes);
+    document.getElementById("emotion").textContent = r(emotions);
 }
 
+/* INIT */
 generateAll();
 
 </script>
