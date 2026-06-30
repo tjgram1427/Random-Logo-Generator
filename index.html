@@ -29,13 +29,9 @@ h1 {
     text-align: center;
     color: #cbd5e1;
     margin-bottom: 40px;
-    font-size: 1.1rem;
 }
 
-.controls { 
-    text-align: center; 
-    margin-bottom: 40px; 
-}
+.controls { text-align: center; margin-bottom: 40px; }
 
 button {
     background: #3b82f6;
@@ -45,8 +41,6 @@ button {
     border-radius: 12px;
     font-size: 1.1rem;
     cursor: pointer;
-    transition: 0.2s;
-    margin: 5px;
 }
 
 button:hover {
@@ -66,34 +60,30 @@ button:hover {
     border-radius: 16px;
     padding: 20px;
     border: 1px solid rgba(255,255,255,.15);
-    min-height: 120px;
 }
 
 .card h3 {
-    margin-top: 0;
+    margin: 0 0 10px 0;
     color: #60a5fa;
-    font-size: 1rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 .result {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: bold;
-    line-height: 1.4;
+}
+
+/* Brand name highlight */
+.brand {
+    font-size: 1.5rem;
+    color: #fbbf24;
 }
 
 footer {
     text-align: center;
     margin-top: 50px;
     color: #94a3b8;
-    font-size: 0.9rem;
-}
-
-@media(max-width:600px){
-    h1 {
-        font-size: 2.2rem;
-    }
 }
 </style>
 </head>
@@ -103,7 +93,7 @@ footer {
 <div class="container">
 
 <h1>🎨 Brand Concept Generator</h1>
-<p class="subtitle">Randomized branding ideas for creative exploration</p>
+<p class="subtitle">Full identity generator for designers & creatives</p>
 
 <div class="controls">
     <button onclick="generateAll()">Generate Concept</button>
@@ -111,21 +101,75 @@ footer {
 
 <div class="grid">
 
-    <div class="card"><h3>Business Scale</h3><div class="result" id="scale"></div></div>
-    <div class="card"><h3>Business Kind</h3><div class="result" id="kind"></div></div>
-    <div class="card"><h3>Offering Type</h3><div class="result" id="offering"></div></div>
+    <div class="card">
+        <h3>Brand Name</h3>
+        <div class="result brand" id="brandName"></div>
+    </div>
 
-    <div class="card"><h3>Logo Format</h3><div class="result" id="format"></div></div>
-    <div class="card"><h3>Style</h3><div class="result" id="style"></div></div>
-    <div class="card"><h3>Subject Matter</h3><div class="result" id="content"></div></div>
+    <div class="card">
+        <h3>Tagline</h3>
+        <div class="result" id="tagline"></div>
+    </div>
 
-    <div class="card"><h3>Demographic</h3><div class="result" id="demographic"></div></div>
-    <div class="card"><h3>Mission Keyword</h3><div class="result" id="mission"></div></div>
-    <div class="card"><h3>Visual Adjective</h3><div class="result" id="adjective"></div></div>
+    <div class="card">
+        <h3>Business Scale</h3>
+        <div class="result" id="scale"></div>
+    </div>
 
-    <div class="card"><h3>Color Palette</h3><div class="result" id="palette"></div></div>
-    <div class="card"><h3>Shape Language</h3><div class="result" id="shape"></div></div>
-    <div class="card"><h3>Emotional Tone</h3><div class="result" id="emotion"></div></div>
+    <div class="card">
+        <h3>Business Kind</h3>
+        <div class="result" id="kind"></div>
+    </div>
+
+    <div class="card">
+        <h3>Offering Type</h3>
+        <div class="result" id="offering"></div>
+    </div>
+
+    <div class="card">
+        <h3>Logo Format</h3>
+        <div class="result" id="format"></div>
+    </div>
+
+    <div class="card">
+        <h3>Style</h3>
+        <div class="result" id="style"></div>
+    </div>
+
+    <div class="card">
+        <h3>Subject Matter</h3>
+        <div class="result" id="content"></div>
+    </div>
+
+    <div class="card">
+        <h3>Demographic</h3>
+        <div class="result" id="demographic"></div>
+    </div>
+
+    <div class="card">
+        <h3>Mission Keyword</h3>
+        <div class="result" id="mission"></div>
+    </div>
+
+    <div class="card">
+        <h3>Visual Adjective</h3>
+        <div class="result" id="adjective"></div>
+    </div>
+
+    <div class="card">
+        <h3>Color Palette</h3>
+        <div class="result" id="palette"></div>
+    </div>
+
+    <div class="card">
+        <h3>Shape Language</h3>
+        <div class="result" id="shape"></div>
+    </div>
+
+    <div class="card">
+        <h3>Emotional Tone</h3>
+        <div class="result" id="emotion"></div>
+    </div>
 
 </div>
 
@@ -135,43 +179,55 @@ footer {
 
 <script>
 
-/* =======================
-   BUSINESS SCALE
-======================= */
+/* ========= UTIL ========= */
+function r(arr){
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* ========= BRAND NAME ========= */
+const nameRoots = [
+"Nova","Atlas","Summit","Iron","Pixel","North","Apex","Bright","Echo","Stone",
+"Lumen","Orbit","Vanta","Forge","Prism","Urban","Silver","Golden","Harbor","Pulse"
+];
+
+const nameSuffix = [
+"Co","Labs","Studio","Group","Works","Design","Systems","Collective","Agency"
+];
+
+const taglines = [
+"Design that builds trust.",
+"Where ideas take form.",
+"Simple. Bold. Effective.",
+"Built for modern brands.",
+"Clarity through design.",
+"Identity with purpose.",
+"Make it memorable.",
+"Crafted for impact.",
+"Design that speaks.",
+"Form meets meaning."
+];
+
+/* ========= BUSINESS SYSTEM ========= */
 const scale = [
 "Solo Founder","Startup","Small Business","Mid-Size Company",
 "Large Corporation","Global Enterprise","Government Agency",
 "Local Municipality","Nonprofit Organization"
 ];
 
-/* =======================
-   BUSINESS KIND (100+)
-======================= */
 const kind = [
-"Restaurant","Cafe","Bakery","Food Truck","Fine Dining Restaurant","Fast Food Chain","Bar","Brewery","Wine Bar","Catering Company",
-"Grocery Store","Convenience Store","Bookstore","Retail Shop","Luxury Boutique","Thrift Store","Electronics Store",
-"Hair Salon","Barbershop","Nail Salon","Spa","Tattoo Studio","Gym","Yoga Studio","Dance Studio","Martial Arts Dojo",
-"Photography Studio","Film Studio","Music Studio","Design Agency","Marketing Agency","Web Design Studio","Branding Studio",
-"Software Company","Tech Startup","AI Company","Cybersecurity Firm","App Developer",
-"University","College","Trade School","Private School","Tutoring Center","Daycare Center",
-"Law Firm","Accounting Firm","Real Estate Agency","Insurance Agency","Financial Advisor",
-"Hospital","Clinic","Dental Office","Veterinary Clinic","Therapy Center",
-"Construction Company","Electrician","Plumber","HVAC Company","Roofing Company","Cleaning Service",
-"Moving Company","Trash Removal Service","Landscaping Company","Auto Repair Shop","Car Dealership","Towing Company",
-"Logistics Company","Delivery Service","Courier Service","Shipping Company",
-"Church","Religious Organization","Nonprofit","Charity Foundation","Community Center",
-"Fire Department","Police Department","EMS Service","Government Office",
-"Event Planning Company","Wedding Planner","Entertainment Company","Theater Company","Sports Team",
-"Hotel","Resort","Travel Agency","Airline",
-"Publishing Company","News Organization","Blog Media Company",
-"Green Energy Company","Solar Company","Environmental Organization",
-"Pet Store","Dog Grooming","Pet Training",
-"Industrial Manufacturer","Engineering Firm","Agriculture Farm","Fishing Company"
+"Restaurant","Cafe","Bakery","Food Truck","Brewery","Retail Store",
+"Salon","Gym","Yoga Studio","Dance Studio","Tattoo Studio",
+"Design Agency","Marketing Agency","Software Company","Tech Startup",
+"University","College","School","Tutoring Center",
+"Law Firm","Accounting Firm","Real Estate Agency",
+"Hospital","Clinic","Dental Office","Veterinary Clinic",
+"Construction Company","Plumbing Service","Electrician","HVAC Company",
+"Trash Removal Service","Moving Company","Cleaning Service",
+"Fire Department","Police Department","EMS Service",
+"Nonprofit","Church","Charity","Community Center",
+"Hotel","Travel Agency","Media Company","Sports Team"
 ];
 
-/* =======================
-   OFFERING TYPE
-======================= */
 const offering = [
 "Digital Product","Physical Product","Mobile App","Software Platform",
 "Subscription Service","Consulting Service","Public Service",
@@ -179,30 +235,30 @@ const offering = [
 "Healthcare Service","Creative Service","Information Platform"
 ];
 
-/* =======================
-   DESIGN SYSTEM
-======================= */
+/* ========= DESIGN SYSTEM ========= */
 const logoFormats = ["Wordmark","Icon","Combination Mark","Mascot","Emblem","Badge","Seal","Shield"];
-const styles = ["Minimalist","Modern","Brutalist","Cyberpunk","Art Nouveau","Vintage","Luxury","Hand-Drawn","Futuristic"];
+const styles = ["Minimalist","Modern","Brutalist","Cyberpunk","Art Nouveau","Vintage","Luxury","Hand-Drawn"];
 const contentTypes = ["Nature","Technology","Animal","Architecture","Mythology","Abstract Geometry","Religious Symbolism"];
-const demographics = ["Teens","Young Adults","Professionals","Families","Luxury Consumers","Entrepreneurs","First Responders"];
+const demographics = ["Teens","Young Adults","Professionals","Families","Entrepreneurs","First Responders"];
 const missionKeywords = ["Trust","Innovation","Community","Strength","Hope","Integrity","Progress","Service"];
 const adjectives = ["Bold","Elegant","Clean","Organic","Modern","Dynamic","Luxury","Playful"];
 const palette = ["Monochrome","Earth Tones","Neon","Black & Gold","Pastels","Ocean Blues","Forest Greens"];
 const shapes = ["Circles","Squares","Triangles","Organic Forms","Sharp Angles","Symmetry","Asymmetry"];
 const emotions = ["Trustworthy","Exciting","Peaceful","Powerful","Inspiring","Luxurious","Innovative"];
 
-/* =======================
-   RANDOM FUNCTION
-======================= */
-function r(arr){
-    return arr[Math.floor(Math.random() * arr.length)];
+/* ========= GENERATORS ========= */
+function generateName(){
+    return r(nameRoots) + r(nameSuffix);
 }
 
-/* =======================
-   GENERATOR
-======================= */
+function generateTagline(){
+    return r(taglines);
+}
+
 function generateAll(){
+
+    document.getElementById("brandName").textContent = generateName();
+    document.getElementById("tagline").textContent = generateTagline();
 
     document.getElementById("scale").textContent = r(scale);
     document.getElementById("kind").textContent = r(kind);
